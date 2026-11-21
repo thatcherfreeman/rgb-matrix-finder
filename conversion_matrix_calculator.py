@@ -55,19 +55,23 @@ def main():
     chromatic_adaptation = not args.no_cat
 
     print(
-        f"Computing conversion matrix from {args.source_gamut} to {args.target_gamut}..."
+        f"Chromatic Adaptation:\n  {'ENABLED' if chromatic_adaptation else 'DISABLED'}."
+    )
+
+    print(
+        f"Computing conversion matrix\n  from: {args.source_gamut}\n  to:   {args.target_gamut}"
     )
 
     matrix: color_conversions.ColorMatrix = source_gamut.get_conversion_to_gamut(
         target_gamut, chromatic_adaptation=chromatic_adaptation
     )
 
-    print("Conversion Matrix:")
+    print("Conversion Matrix:\n")
     print("{")
     for row in matrix.mat:
         formatted_row = ", ".join(f"{v:.{args.digits}f}" for v in row)
         print(f"    {{{formatted_row}}},")
-    print("}")
+    print("}\n")
 
 
 if __name__ == "__main__":
